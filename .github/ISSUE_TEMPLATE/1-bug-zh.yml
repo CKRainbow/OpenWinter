@@ -1,0 +1,62 @@
+name: 问题回报（中文）
+description: 游戏崩溃、功能坏了、画面或操作不对。
+title: "[问题] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        开之前先搜一下现有 issue，有人报过就在原 issue 补资料。
+        跟 D&D 3.5 原书规则不一样，请用「规则问题」；译文问题请用「译文问题」。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 主菜单最下方的版本号，或压缩包名（例如 ZH.17.2）。
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: 在哪里发生
+      options:
+        - 单人游戏
+        - 多人（客户端）
+        - 专用服务器
+        - 自己编译
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: 模组
+      description: 模组名称、有没有装 PRC8 或其他 hak；非官方模组请附下载处。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤
+      description: 从读档或建角开始，一步一步写。能附存档最好。
+      placeholder: |
+        1. 读取存档 ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 看到什么／原本应该怎样
+      description: 截图或录影优先。
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 问题回报包
+      description: |
+        游戏里「选项 → 更新 → 问题回报 → 生成回报包」，把桌面上的 `OpenWinter-report-日期-时间.zip` 拖进这里。
+        请在出问题后、重开游戏前生成（游戏只保留最近几次记录）。详见 docs/PROBLEM_REPORT.zh.md。
+  - type: textarea
+    id: system
+    attributes:
+      label: 系统
+      description: Windows 版本与显卡。

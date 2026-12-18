@@ -1,0 +1,47 @@
+name: 译文问题（中文）
+description: 译文错、漏译、乱码，或同一个词前后译法不一致。
+title: "[译文] "
+labels: [译文]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        会改的话直接改 `localization/cn.tsv` 开 PR 更快，方法见 docs/TRANSLATING.md。
+        术语以 docs/TRANSLATING.md「术语」一节为准。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 主菜单最下方的版本号，或压缩包名（例如 ZH.17.2）。
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 在哪个画面
+      description: 例如：建角 → 专长、法术书的说明栏、商店。
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 现在显示的文字
+      description: 照抄或截图；没翻的英文也照抄。
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: 建议改成
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 译错
+        - 漏译（显示英文）
+        - 乱码或缺字
+        - 用词不统一
+        - 说明内容跟实际效果不符
+    validations:
+      required: true

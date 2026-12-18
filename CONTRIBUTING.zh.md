@@ -13,11 +13,11 @@
 
 | 你想做的 | 去哪 |
 |---|---|
-| 游戏崩溃、功能坏了 | issue →「Bug report」 |
+| 游戏崩溃、功能坏了 | issue →「问题回报（中文）」 |
 | 跟原版 NWN:EE 表现不一样 | issue →「Differs from the original」 |
-| 跟 D&D 3.5 原书规则不一样（职业、专长、法术、种族） | issue →「Bug report」，标题加 `[规则]` |
-| 译文错、漏译、用词不统一 | 直接改 `localization/cn.tsv` 开 PR（见 [docs/TRANSLATING.md](docs/TRANSLATING.md)）；不会改就开 issue，标题加 `[译文]` |
-| 想要新功能 | issue →「Feature request」 |
+| 跟 D&D 3.5 原书规则不一样（职业、专长、法术、种族） | issue →「规则问题（中文）」 |
+| 译文错、漏译、用词不统一 | 直接改 `localization/cn.tsv` 开 PR（见 [docs/TRANSLATING.md](docs/TRANSLATING.md)）；不会改就开 issue →「译文问题（中文）」 |
+| 想要新功能 | issue →「功能需求（中文）」 |
 | 安全漏洞 | **不要开公开 issue**，照 [SECURITY.md](SECURITY.md) 私下回报 |
 | 跟原版上游（Ambitosis/OpenWinter）也有的问题 | 先在本仓库回报，确认后维护者会转上游 |
 

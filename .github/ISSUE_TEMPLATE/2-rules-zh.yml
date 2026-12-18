@@ -1,0 +1,51 @@
+name: 规则问题（中文）
+description: 职业、专长、法术、种族、怪物或系统跟 D&D 3.5 原书不一样。
+title: "[规则] "
+labels: [规则]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本分支照 D&D 3.5 原书全还原。请附**原书出处**，没有出处的会先请你补。
+        找原文的顺序：中文译本 → 英文原书 → dndtools（英文）→ 3.5 灰机 wiki（中文）。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 主菜单最下方的版本号，或压缩包名（例如 ZH.17.2）。
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: 哪一项
+      description: 职业、专长、法术、种族或系统的名称。
+      placeholder: 例如：驱散魔法、圣武士的神恩
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 原书出处
+      description: 书名＋页码，或 dndtools／灰机 wiki 的链接。
+      placeholder: 例如：《玩家手册 3.5》第 223 页
+    validations:
+      required: true
+  - type: textarea
+    id: book
+    attributes:
+      label: 原书怎么写
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: 游戏里怎么做
+      description: 截图、战斗记录或角色卡最好。
+    validations:
+      required: true
+  - type: textarea
+    id: solo
+    attributes:
+      label: 需要城主裁定的部分（选填）
+      description: 原书要地下城主裁定的规则，你希望怎么做成单人可玩的版本，或交给游戏内 AI 城主。

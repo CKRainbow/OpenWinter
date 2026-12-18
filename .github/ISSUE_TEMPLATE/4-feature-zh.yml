@@ -1,0 +1,25 @@
+name: 功能需求（中文）
+description: 希望新增或改进的功能。
+title: "[需求] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想做什么
+      description: 问题或使用情境，例如以玩家、模组作者或服主的角度。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 建议的做法
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 目前的替代办法
+  - type: input
+    id: source
+    attributes:
+      label: 原书出处（选填）
+      description: 想还原的是 D&D 3.5 原书内容的话，附书名＋页码。
