@@ -2,6 +2,7 @@
 
 [OpenWinter](https://github.com/Ambitosis/OpenWinter) 的中文社区维护分叉，目标是让简体中文汉化与扩充版 PRC 内容在 OpenWinter 上完整运作。
 授权与上游相同：GPL-3.0（见 `LICENSE`）。分发本分叉的二进制时必须同时提供源代码。
+想回报问题或提交修改，请看 [CONTRIBUTING.zh.md](CONTRIBUTING.zh.md)。
 
 ## 与上游的差异（`zh` 分支）
 
