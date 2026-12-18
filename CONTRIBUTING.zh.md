@@ -107,7 +107,8 @@ dotnet test tests\OpenWinter.Tests
   - **改了什么**：先写行为，再写主要档案；修 issue 的写 `Fixes #编号`。
   - **怎么验证的**：测试、截图、原书出处、跟原版怎么比对。
   - **还没做的**：跟原书或原版还有差的地方，没有就写「无」。
-  - 勾选清单：测试通过、没有游戏资产、代码是自己写的、cn.tsv 已补。
+  - 勾选清单：测试通过、cn.tsv 已补、说明已同步、没有游戏资产、代码是自己写的、新编号已配号、UTF-8 LF。
+  - 开 PR 时说明框会自动带出中文范本（[.github/pull_request_template.md](.github/pull_request_template.md)）。
 - 用 AI 工具写的代码可以，但**你要自己跑过、看懂**，PR 说明写清楚怎么验证。
 
 ---
