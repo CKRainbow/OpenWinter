@@ -110,7 +110,8 @@ static class ConversationFunctions
     /// <summary>
     /// ActionResumeConversation: an action on the caller's queue, so it runs after whatever the script queued
     /// before it (ActionTakeItem in stock dialog scripts: pause, take the item, resume — the answers that follow
-    /// see the item moved).
+    /// see the item moved). Measured with parity/visual/scenes/convopause (the original waits for the queued
+    /// actions before it evaluates the pause line's answers).
     /// </summary>
     sealed class ResumeConversationAction : GameAction
     {

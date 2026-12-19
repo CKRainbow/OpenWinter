@@ -18,7 +18,9 @@ public sealed class ConversationSession
     public bool Paused;
     /// <summary>ActionPauseConversation in a line's (or reply's) script: what follows waits for
     /// ActionResumeConversation, so the queued actions run first and the next conditions see their result
-    /// (e.g. a ring the line takes from the player before asking whether the NPC holds them all).</summary>
+    /// (e.g. a ring the line takes from the player before asking whether the NPC holds them all). Measured with
+    /// parity/visual/scenes/convopause: the original evaluates the line's answers, and reaches the next line
+    /// after a pausing reply, only after the queued ActionDoCommand ran and the resume followed.</summary>
     public int PausedEntry = -1, PausedReply = -1;
     public Action? PausedOpen;
     public bool Private;
