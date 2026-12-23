@@ -32,6 +32,11 @@ this:
   being cleared (`convobusy2`).
 - While the end or abort script runs, IsInConversation still returns TRUE for both the player and the talker (every
   end and abort reading of `convoend` and `convobusy`).
+- Clicking the creature the player is already talking to does not start a new conversation over it (no OnConversation,
+  no abort/end script, the same window). A player-side `InteractAction` skips the creature branch when
+  `ConversationService.SessionOf(pc)?.Owner == npc` (Orc Lair `m3q4ga`: freeing the half-orc lets his heartbeat
+  walk him over and open the dialog, and a click while he walks or talks used to run stock `nw_c2_default4` again,
+  running his `nw_c2_wogarexit` abort script and replaying the first line).
 
 ## Cutscene mode
 
