@@ -165,6 +165,11 @@ public sealed partial class SkillSystem
     public bool Heal(Creature healer, Creature target, Item? kit)
     {
         if (target.IsDestroyed) return false;
+        // The original fires EventSpellCastAt(SPELL_HEALINGKIT) at the patient as the kit is used, before deciding
+        // whether the Heal check has anything to treat: stock henchman scripts answer it (x0_ch_hen_spell raises
+        // and respawns a dying henchman, whose hit points KeepDead already filled).
+        if (kit != null)
+            Scripting.Functions.CommandFunctions.SpellCastAt(_world, target, healer.Id, EffectConstants.Of(_world)["SPELL_HEALINGKIT"], harmful: false);
         // On a corpse the kit is spent and nothing heals (parity suite death_raise: kit.left 0, still dead).
         if (target.IsDead)
         {

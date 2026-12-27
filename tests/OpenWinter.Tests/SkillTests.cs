@@ -1134,6 +1134,29 @@ public class SkillTests
         AssertNoScriptErrors(f);
     }
 
+    [DataFact]
+    public void HealersKitSignalsSpellCastAtOnThePatientEvenAtFullHitPoints()
+    {
+        // A dying henchman is held at full hit points by the stock KeepDead, so the kit's SpellCastAt(SPELL_HEALINGKIT)
+        // must reach the patient before the "nothing to treat" check (x0_ch_hen_spell answers it to raise them).
+        var f = FlatArea();
+        var medic = f.Spawn("medic", 10, 10, pc: true);
+        medic.Skills[SkillIds.Heal] = 5;
+        var patient = f.Spawn("patient", 11, 10);
+        patient.Scripts["ScriptSpellAt"] = "spells_at";
+        var kit = f.Give(medic, "nw_it_medkit001");
+        Assert.Equal(20, patient.CurrentHitPoints);
+        Assert.Equal(20, patient.MaxHitPoints);
+
+        f.UseSkill(medic, SkillIds.Heal, patient, item: kit);
+        f.Tick(0.3f);
+        Assert.Equal(1, f.M.Ints["sat_count"]);
+        Assert.Equal(506, f.M.Ints["sat_spell"]); // SPELL_HEALINGKIT
+        Assert.Equal(medic.Id, f.M.Objects["sat_caster"]);
+        Assert.Equal(0, f.M.Ints["sat_harmful"]);
+        AssertNoScriptErrors(f);
+    }
+
     // ------------------------------------------------------------------ stealth
 
     [DataFact]
