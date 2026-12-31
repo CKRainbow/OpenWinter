@@ -1220,6 +1220,30 @@ public class CombatRulesTests
     }
 
     [DataFact]
+    public void ParalyzedOrSleepingPlayersTakeNormalAttacksInsteadOfACoupDeGrace()
+    {
+        foreach (var type in new[] { NwRules.EffectParalyze, NwRules.EffectSleep })
+        {
+            var f = Make();
+            f.W.GameDifficulty = Difficulty.Normal;
+            var a = Make(f, Fighter, 1, new Vector3(10, 10, 0));
+            Equip(f, a, Dagger, EquipSlot.RightHand);
+            var pc = Target(f, new Vector3(11, 10, 0));
+            MakePlayer(pc);
+            pc.Effects.Add(Effect(type));
+            int hp = pc.CurrentHitPoints;
+
+            f.Dice(15, 3);
+            var o = f.Combat.Resolve(Ctx(f, a, pc));
+            Assert.False(o.CoupDeGrace);
+            Assert.True(o.Hit);
+            Assert.Equal(15, o.Roll);
+            Assert.Equal(hp - 3, pc.CurrentHitPoints);
+            Assert.False(pc.IsDead);
+        }
+    }
+
+    [DataFact]
     public void StunnedOrPetrifiedTargetsAreAttackedNormally()
     {
         var f = Make();
