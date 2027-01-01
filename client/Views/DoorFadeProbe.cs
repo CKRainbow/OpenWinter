@@ -9,8 +9,8 @@ namespace OpenWinter.Client.Views;
 /// <summary>
 /// Real-render door camera-fade probe. Builds the actual appearance 71 door in an isolated
 /// SubViewport world, holds camera and door pose fixed, and only switches UpdateDoorCamera
-/// between same-side and opposite-side actors. Every verdict comes from rendered pixels
-/// (hidden-door background, opaque, faded, restored), never from material inspection or bounds.
+/// between same-side and opposite-side actors. Visibility and restoration are checked with rendered
+/// pixels; separate state and material-binding assertions check ownership and shared-resource isolation.
 /// An authored cutout panel also checks actual blending, texture holes, shared-material isolation,
 /// highlight ownership and exact restoration across repeated camera-side changes.
 /// </summary>
