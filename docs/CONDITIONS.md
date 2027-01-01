@@ -38,6 +38,17 @@ Plot and immortal creatures refuse most conditions in the original, so rule suit
 | Poison scripts | poison.2da Script_1 runs on the victim when the first save fails, Script_2 when the second does (Sassone Leaf: 2d12 acid; Carrion Crawler: paralysis made by the victim itself, though the script links it with an unset effect; Blue Whinnis: sleep; Pit Fiend Ichor: death). A secondary that is only a script reads 2 in the poison's second integer. EffectAbilityDecrease with a negative amount (Shadow Essence) doesn't land. | `EffectSystem.Afflictions` |
 | Death | The measured strip list: unyielding invisibility, sanctuary, etherealness, cutscene immobilisation and domination go; blindness, darkness and improved invisibility stay; the effect whose application killed stays (`death_keeps`). | `EffectSystem` |
 
+### Coup de grace hit-dice limit
+
+Sleeping or held NPCs are eligible only at or below `ruleset.2da`'s
+`COUP_DE_GRACE_LEVEL_LIMIT` (default 4 HD, inclusive). Higher-HD NPCs use normal attack
+and damage rolls; players remain ineligible regardless of HD. Module overrides of the
+limit are respected, and a missing entry falls back to 4.
+
+The `cdghd` visual scene compares 4 HD and 5 HD NPCs under both paralysis and sleep:
+the original kills the 4 HD targets at -11 HP, while the 5 HD targets survive normal
+damage (and the sleeping one wakes). The ranged-distance limit is not enforced yet.
+
 ## Native and scripted
 
 What the engine does by itself and what the stock scripts add: the creature's event scripts (`nw_c2_default*` with
